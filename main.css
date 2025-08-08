@@ -211,6 +211,18 @@ body, html {
     cursor: grabbing;
     box-shadow: 0 8px 24px rgba(0,0,0,0.18);
 }
+.slider-btn#btn1 {
+    background: purple;
+    color: white;
+}
+.slider-btn#btn2 {
+    background: pink;
+    color: white;
+}
+.slider-btn#btn3 {
+    background: blue;
+    color: white;
+}
 .slider-column .track {
     position: absolute;
     left: 50%;

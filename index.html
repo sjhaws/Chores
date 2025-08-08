@@ -42,6 +42,17 @@
                 btn.style.transition = 'none';
                 document.body.style.userSelect = 'none';
             });
+            // Touch support
+            btn.addEventListener('touchstart', function(e) {
+                if (e.touches.length !== 1) return;
+                dragging = true;
+                colRect = col.getBoundingClientRect();
+                btnRect = btn.getBoundingClientRect();
+                offsetY = e.touches[0].clientY - btnRect.top;
+                btn.style.transition = 'none';
+                document.body.style.userSelect = 'none';
+                e.preventDefault();
+            }, { passive: false });
 
 
             let lastY = 0;
@@ -63,6 +74,23 @@
                 }
                 lastY = y;
             });
+            // Touch move support
+            document.addEventListener('touchmove', function(e) {
+                if (!dragging || e.touches.length !== 1) return;
+                let y = e.touches[0].clientY - colRect.top - offsetY;
+                y = Math.max(0, Math.min(y, colRect.height - btnRect.height));
+                btn.style.top = y + 'px';
+                if (y > lastY) {
+                    showFirework(col, y + btnRect.height / 2);
+                }
+                if (y >= colRect.height - btnRect.height - 1) {
+                    btn.classList.add('at-bottom');
+                } else {
+                    btn.classList.remove('at-bottom');
+                }
+                lastY = y;
+                e.preventDefault();
+            }, { passive: false });
 
 
             document.addEventListener('mouseup', function() {
@@ -72,7 +100,14 @@
                     document.body.style.userSelect = '';
                 }
             });
-
+            // Touch end support
+            document.addEventListener('touchend', function(e) {
+                if (dragging) {
+                    dragging = false;
+                    btn.style.transition = '';
+                    document.body.style.userSelect = '';
+                }
+            });
             // Initialize button at top
             btn.style.top = '0px';
         }
