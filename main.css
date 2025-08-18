@@ -148,13 +148,19 @@ body, html {
     padding: 0;
     box-sizing: border-box;
 }
+body {
+    background: url('Morning_Routine.jpg') no-repeat center center fixed;
+    background-size: auto 100vh;
+    min-height: 100vh;
+    min-width: 100vw;
+}
 .fullpage-container {
     width: 100vw;
     height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #f0f0f0;
+    background: transparent;
 }
 .vertical-slider {
     display: flex;
@@ -213,15 +219,15 @@ body, html {
 }
 .slider-btn#btn1 {
     background: purple;
-    color: white;
+    color: black;
 }
 .slider-btn#btn2 {
     background: pink;
-    color: white;
+    color: black;
 }
 .slider-btn#btn3 {
     background: blue;
-    color: white;
+    color: black;
 }
 .slider-column .track {
     position: absolute;
@@ -229,7 +235,6 @@ body, html {
     top: 0;
     width: 6px;
     height: 100%;
-    background: #e0e0e0;
     border-radius: 3px;
     transform: translateX(-50%);
     z-index: 1;
